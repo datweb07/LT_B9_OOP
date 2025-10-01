@@ -8,11 +8,11 @@ namespace LT_B9_OOP
 {
     public class HierarchicalClustering
     {
-        public List<Point> DataPoint {  get; set; }
+        public List<Point> DataPoint { get; set; }
 
-        public HierarchicalClustering(List<Point> points) 
-        { 
-            DataPoint = new List<Point>(); 
+        public HierarchicalClustering(List<Point> points)
+        {
+            DataPoint = new List<Point>();
 
             for (int i = 0; i < points.Count; i++)
             {
@@ -36,7 +36,7 @@ namespace LT_B9_OOP
         {
             // bắt đầu với mỗi điểm là một cụm
             List<Cluster> clusters = new List<Cluster>();
-            for (int i = 0; i < DataPoint.Count; i ++)
+            for (int i = 0; i < DataPoint.Count; i++)
             {
                 clusters.Add(new Cluster(DataPoint[i]));
             }
@@ -47,9 +47,9 @@ namespace LT_B9_OOP
                 double minDis = double.PositiveInfinity;
                 int clusIndex1 = -1; int clusIndex2 = -1;
 
-                for (int i = 0; i < clusters.Count; i ++)
+                for (int i = 0; i < clusters.Count; i++)
                 {
-                    for (int j = i + 1; j < clusters.Count; j ++)
+                    for (int j = i + 1; j < clusters.Count; j++)
                     {
                         double temp = Cluster.Distance(clusters[i], clusters[j]);
                         if (temp < minDis)

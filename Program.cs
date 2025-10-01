@@ -10,16 +10,14 @@ namespace LT_B9_OOP
             Console.Clear();
 
             List<Point> points = new List<Point>();
-            points.Add(new Point(1, 1));
-            points.Add(new Point(1, 2));
-            points.Add(new Point(1, 1)); // Trùng với điểm đầu tiên
-            points.Add(new Point(2, 1));
-            points.Add(new Point(5, 4));
-            points.Add(new Point(5, 5));
-            points.Add(new Point(5, 4)); // Trùng với điểm thứ 5
-            points.Add(new Point(6, 4));
-            points.Add(new Point(10, 8));
-            points.Add(new Point(10, 9));
+            points.Add(new Point("A", 1, 1));
+            points.Add(new Point("B", 1, 2));
+            points.Add(new Point("C", 2, 1));
+            points.Add(new Point("D", 5, 4));
+            points.Add(new Point("E", 5, 5));
+            points.Add(new Point("F", 6, 4));
+            points.Add(new Point("G", 10, 8));
+            points.Add(new Point("H", 10, 9));
 
 
             Console.WriteLine("Danh sách các Point: ");
@@ -31,8 +29,8 @@ namespace LT_B9_OOP
 
 
             // khoảng cách giữa các điểm
-            Console.WriteLine($"Khoảng cách giữa điểm 1 {{{points[0].X}, {points[0].Y}}} và điểm 10 {{{points[9].X}, {points[9].Y}}} là {points[0].Distance(points[9])}");
-            Console.WriteLine($"Khoảng cách giữa điểm 1 {{{points[0].X}, {points[0].Y}}} và điểm 3 {{{points[2].X}, {points[2].Y}}} là {points[0].Distance(points[2])}");
+            Console.WriteLine($"Khoảng cách giữa {points[4]} và {points[7]} là {points[4].Distance(points[7])}");
+            Console.WriteLine($"Khoảng cách giữa {points[0]} và {points[2]} là {points[0].Distance(points[2])}");
             Console.WriteLine();
 
 
@@ -44,13 +42,17 @@ namespace LT_B9_OOP
 
 
             List<Point> clusterPoint2 = new List<Point>();
-            clusterPoint1.Add(points[4]);
-            clusterPoint1.Add(points[5]);
+            clusterPoint2.Add(points[4]);
+            clusterPoint2.Add(points[5]);
             clusterPoint2.Add(points[6]);
 
 
             Cluster cluster1 = new Cluster(clusterPoint1);
             Cluster cluster2 = new Cluster(clusterPoint2);
+
+            Console.WriteLine($"Cluster 1: {cluster1.ToString()}");
+            Console.WriteLine($"Cluster 2: {cluster2.ToString()}");
+
 
             Console.WriteLine($"Khoảng cách giữa hai cluster 1 và 2: {Cluster.Distance(cluster1, cluster2)}");
 
@@ -60,19 +62,41 @@ namespace LT_B9_OOP
             Console.WriteLine();
 
 
-            Console.WriteLine("Algorithm: ");
+            Console.WriteLine("--- HIERARCHICAL CLUSTERING ---");
             HierarchicalClustering hierarchicalClustering = new HierarchicalClustering(points);
-
-            for (int h = 3; h >=1; h--)
+            Console.WriteLine($"Số điểm dữ liệu: {hierarchicalClustering.DataPoint.Count}");
+            for (int i = 0; i < hierarchicalClustering.DataPoint.Count; i++)
             {
-                List<Cluster> clusters = hierarchicalClustering.Hierarchical_Clustering(h);
-                Console.WriteLine($"Số cụm: {h}");
-                for (int i = 0; i < clusters.Count; i++)
-                {
-                    Console.WriteLine($"Cụm {i + 1}: {clusters[i]}");
-                }
-                Console.WriteLine();
+                Console.WriteLine($"{hierarchicalClustering.DataPoint[i]}");
             }
+
+            Console.WriteLine();
+
+            //for (int h = 3; h >= 1; h--)
+            //{
+            //    try
+            //    {
+            //        List<Cluster> clusters = hierarchicalClustering.Hierarchical_Clustering(h);
+            //        Console.WriteLine($"Kết quả với {h} cụm:");
+            //        for (int i = 0; i < clusters.Count; i++)
+            //        {
+            //            Console.WriteLine($"  Cụm {i + 1}: {clusters[i]}");
+            //        }
+            //        Console.WriteLine();
+            //    }
+            //    catch (Exception ex)
+            //    {
+            //        Console.WriteLine($"Lỗi khi tạo {h} cụm: {ex.Message}");
+            //    }
+            //}
+
+            List<Cluster> clusters = hierarchicalClustering.Hierarchical_Clustering(3);
+            Console.WriteLine($"Kết quả với {3} cụm:");
+            for (int i = 0; i < clusters.Count; i++)
+            {
+                Console.WriteLine($"  Cụm {i + 1}: {clusters[i]}");
+            }
+            Console.WriteLine();
         }
     }
 }

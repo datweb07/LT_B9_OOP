@@ -17,10 +17,18 @@
 
         public Cluster(List<Point> points)
         {
-            Points = new List<Point>();
-            for(int i = 0; i < points.Count; i++)
+            if (points == null)
             {
-                Points.Add(points[i]);
+                throw new ArgumentNullException("Danh sách các Point không thể null");
+            }
+
+            Points = new List<Point>();
+            for (int i = 0; i < points.Count; i++)
+            {
+                if (points[i] != null)
+                {
+                    Points.Add(points[i]);
+                }
             }
         }
 
@@ -32,19 +40,8 @@
             }
 
             double minDistance = double.PositiveInfinity;
-            //foreach (Point p1 in c1.Points)
-            //{
-            //    foreach (Point p2 in c2.Points)
-            //    {
-            //        double temp = p1.Distance(p2);
-            //        if (temp < minDistance)
-            //        {
-            //            minDistance = temp;
-            //        }
-            //    }
-            //}
 
-            for (int i = 0; i < c1.Points.Count; i ++)
+            for (int i = 0; i < c1.Points.Count; i++)
             {
                 Point p1 = c1.Points[i];
                 for (int j = 0; j < c2.Points.Count; j++)
@@ -75,57 +72,24 @@
 
         public static Cluster operator +(Cluster c1, Cluster c2)
         {
-            List<Point> mergePoint = new List<Point>();
-            mergePoint.AddRange(c1.Points);
-            mergePoint.AddRange(c2.Points);
-            return new Cluster(mergePoint);
+            if (c1 == null || c2 == null)
+            {
+                throw new ArgumentNullException("Clusters không thể null");
+            }
 
-            //for (int i = 0; i < c1.Points.Count;i++)
-            //{
-            //    bool duplicate = false;
-            //    for (int j = 0; j < mergePoint.Count; j++)
-            //    {
-            //        if (c1.Points[i].Equals(mergePoint[j]))
-            //        {
-            //            duplicate = true; 
-            //            break;
-            //        }
-            //    }
-            //    if (!duplicate)
-            //    {
-            //        mergePoint.Add(c1.Points[i]);
-            //    }
-            //}
-
-            //for (int i = 0;i < c2.Points.Count; i++)
-            //{
-            //    bool duplicate = false;
-            //    for (int j = 0; j < mergePoint.Count; j++)
-            //    {
-            //        if (c2.Points[i].Equals(mergePoint[j]))
-            //        {
-            //            duplicate = false;
-            //            break;
-            //        }
-            //    }
-
-            //    if (!duplicate)
-            //    {
-            //        mergePoint.Add(c2.Points[i]);
-            //    }
-            //}
-            //return new Cluster(mergePoint);
+            Cluster cluster = new Cluster();
+            cluster.Points.AddRange(c1.Points);
+            cluster.Points.AddRange(c2.Points);
+            return cluster;
         }
 
         public override string ToString()
         {
             List<string> pointStrings = new List<string>();
-            char label = 'A';
 
             foreach (Point point in Points)
             {
-                pointStrings.Add($"{label}{point}");
-                label++;
+                pointStrings.Add($"{point}");
             }
 
             return $"{{{string.Join(", ", pointStrings)}}}";
